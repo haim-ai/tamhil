@@ -17,7 +17,7 @@ export default function Page() {
 
       <div className="wrap flex flex-col gap-[var(--s-out)] py-[var(--s-out)]">
         {SERVICES.map((s, i) => (
-          <article key={s.slug} className={`reveal grid items-center gap-[var(--s-group)] md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+          <article key={s.slug} className={`grid items-center gap-[var(--s-group)] md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
             <Link href={`/services/${s.slug}/`} className="group block overflow-hidden rounded-[28px]" tabIndex={-1} aria-hidden>
               <Photo name={s.image.name} alt="" w={s.image.w} h={s.image.h} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             </Link>

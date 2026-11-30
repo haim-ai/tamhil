@@ -14,7 +14,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative" aria-labelledby="hero-title">
+    <section id="top" className="relative" aria-labelledby="hero-title">
       {/* the photo: a new, almost empty apartment. On desktop the headline sits on its quiet wall. */}
       <div className="relative md:h-[clamp(34rem,44vw,calc(100svh-4.5rem))]">
         <div className="relative aspect-[4/3] overflow-hidden md:absolute md:inset-0 md:aspect-auto">
@@ -38,11 +38,12 @@ export default function Hero() {
             </h1>
             <p className="t4 max-w-[34ch]">אני בונה לכם שילוב מסלולים שמתאים להכנסה ולשקט שלכם, ונלחמת עליו מול הבנקים.</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/questionnaire/" className="btn">
+              <Link href="/questionnaire/" className="btn" data-cta="hero">
                 לשאלון ההתאמה · 3 דקות <span className="arrow" aria-hidden>←</span>
               </Link>
               <a href="#mixer" className="link font-medium">או שחקו עם התמהיל בעצמכם</a>
             </div>
+            <p className="t5 text-[var(--ink-60)]">שיחה ראשונה חינם, בלי התחייבות · או וואטסאפ: <a href="https://wa.me/972500000000" target="_blank" rel="noopener noreferrer" className="link num" dir="ltr">050-000-0000</a></p>
           </div>
         </div>
       </div>

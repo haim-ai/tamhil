@@ -26,7 +26,7 @@ export default function Page() {
 
       <div className="wrap flex flex-col gap-[var(--s-out)] py-[var(--s-out)]">
         {FAQ_GROUPS.map((g, i) => (
-          <section key={g.id} id={g.id} className="reveal grid scroll-mt-28 gap-[var(--s-group)] md:grid-cols-[1fr_2.2fr]" aria-labelledby={`${g.id}-t`}>
+          <section key={g.id} id={g.id} className="grid scroll-mt-28 gap-[var(--s-group)] md:grid-cols-[1fr_2.2fr]" aria-labelledby={`${g.id}-t`}>
             <div>
               <p className="meta">0{i + 1}</p>
               <h2 id={`${g.id}-t`} className="t2 mt-3">{g.title}.</h2>
@@ -44,7 +44,7 @@ export default function Page() {
       </div>
 
       <CtaBand title="השאלה שלכם לא כאן?" text="שלחו אותה בשאלון, בשדה ההערות, ואענה בשיחה." />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
     </Shell>
   );
 }

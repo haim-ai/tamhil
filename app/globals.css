@@ -13,6 +13,8 @@
   --accent-35: rgb(47 69 230 / 0.35);
   --accent-12: rgb(47 69 230 / 0.12);
   --error: #b3261e;
+  --line: var(--ink-12); /* names used by the skill ports */
+  --fg: var(--ink);
   --error-soft: #ffb4a8;
   --on-ink: #e4e9ec;
   --on-ink-60: rgb(228 233 236 / 0.62);
@@ -42,7 +44,12 @@
   --font-sans: "Google Sans", system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent; /* every control has its own :active below */
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: 5.5rem; /* the mobile CTA bar never hides a focused field */
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -76,11 +83,14 @@ body {
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s;
   box-shadow: 0 0 0 0 var(--accent-35);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px var(--accent); }
-.btn:active { transform: translateY(0); }
+.btn:active { transform: scale(0.97); transition-duration: 120ms; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px var(--accent); }
+  .btn:hover:active { transform: translateY(-2px) scale(0.97); }
+}
 .btn:disabled { opacity: 0.4; pointer-events: none; }
 .btn .arrow { transition: transform 0.4s var(--ease); }
-.btn:hover .arrow { transform: translateX(-4px); }
+@media (hover: hover) and (pointer: fine) { .btn:hover .arrow { transform: translateX(-4px); } }
 .btn-sm { min-height: 2.75rem; padding: 0 1.15rem; font-size: var(--t5); }
 
 .link { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
@@ -110,9 +120,10 @@ textarea.field { padding-block: 0.9rem; min-height: 7rem; resize: vertical; }
 
 .chip {
   min-height: 2.9rem; padding: 0 1.15rem; border-radius: 999px; border: 1px solid var(--ink-12);
-  background: var(--paper); transition: all 0.25s var(--ease); font-size: var(--t4);
+  background: var(--paper); transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease); font-size: var(--t4);
 }
 .chip:hover { border-color: var(--ink-30); }
+.chip:active { transform: scale(0.97); }
 .chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 /* the mix bar: the thread of the site */

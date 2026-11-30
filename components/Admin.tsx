@@ -92,6 +92,7 @@ function Detail({ lead, onClose, onStatus, onDelete }: { lead: Lead; onClose: ()
       ["טלפון", lead.phone],
       ["מייל", lead.email || "—"],
       ["זמן לשיחה", lead.callTime],
+      ["מקור", lead.origin || "—"],
     ]],
   ];
 

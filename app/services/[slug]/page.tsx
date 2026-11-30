@@ -57,10 +57,10 @@ export default async function Page({ params }: Props) {
       {/* what is special here */}
       <section className="section" aria-labelledby="special">
         <div className="wrap">
-          <h2 id="special" className="t2 reveal max-w-[16ch]">מה מיוחד ב{SHORT[s.purpose]}.</h2>
+          <h2 id="special" className="t2 max-w-[16ch]">מה מיוחד ב{SHORT[s.purpose]}.</h2>
           <ol className="mt-[var(--s-group)] grid gap-x-[var(--s-in)] gap-y-10 md:grid-cols-3">
             {s.points.map((p, i) => (
-              <li key={p.t} className="reveal border-t pt-6 hair">
+              <li key={p.t} className="border-t pt-6 hair">
                 <span className="num t2 !font-medium text-[var(--ink-30)]">0{i + 1}</span>
                 <h3 className="t3 mt-4">{p.t}</h3>
                 <p className="mt-3 text-[var(--ink-60)]">{p.d}</p>
@@ -73,13 +73,13 @@ export default async function Page({ params }: Props) {
       {/* the typical mix: the thread of the site */}
       <section className="section bg-ink text-[var(--on-ink)]" aria-labelledby="mix">
         <div className="wrap grid gap-[var(--s-group)] md:grid-cols-[1fr_1.3fr] md:items-end">
-          <div className="reveal">
+          <div >
             <p className="meta !text-[var(--on-ink-60)]">התמהיל הנפוץ</p>
             <h2 id="mix" className="t2 mt-4 max-w-[14ch]">איך זה נראה בדרך כלל.</h2>
             <p className="mt-6 max-w-[40ch] text-[var(--on-ink-60)]">{s.mix.why}</p>
             <Link href="/calculator/" className="link mt-6 inline-block font-medium">לשחק עם התמהיל במחשבון</Link>
           </div>
-          <figure className="reveal" aria-label={`תמהיל: ${s.mix.fixed}% קבועה, ${s.mix.prime}% פריים, ${s.mix.variable}% משתנה`}>
+          <figure  aria-label={`תמהיל: ${s.mix.fixed}% קבועה, ${s.mix.prime}% פריים, ${s.mix.variable}% משתנה`}>
             <div className="h-[clamp(4rem,9vw,6.5rem)]">
               <div className="mixbar">
                 <span style={{ flexGrow: s.mix.fixed, background: "var(--on-ink)" }} />
@@ -102,11 +102,11 @@ export default async function Page({ params }: Props) {
       {/* one story from the files */}
       <section className="section" aria-labelledby="story">
         <div className="wrap grid gap-[var(--s-group)] md:grid-cols-[1.2fr_1fr] md:items-center">
-          <div className="reveal">
+          <div >
             <p className="meta">מהתיקים · {s.story.who}</p>
             <h2 id="story" className="t3 mt-4 max-w-[30ch] !text-[clamp(1.5rem,1rem+1.6vw,2.4rem)] !font-medium !leading-[1.2]">״{s.story.text}״</h2>
           </div>
-          <dl className="reveal grid grid-cols-2 gap-4">
+          <dl className="grid grid-cols-2 gap-4">
             <div className="rounded-[22px] bg-paper p-6">
               <dt className="meta">לפני</dt>
               <dd className="num mt-2 font-bold tracking-tight text-[var(--ink-60)] text-[length:clamp(1.6rem,1rem+2vw,2.8rem)]">{s.story.before}</dd>
@@ -122,8 +122,8 @@ export default async function Page({ params }: Props) {
       {/* questions for this service, open */}
       <section className="section pt-0" aria-labelledby="sfaq">
         <div className="wrap grid gap-[var(--s-group)] md:grid-cols-[1fr_2.2fr]">
-          <h2 id="sfaq" className="t2 reveal">שאלות על {SHORT[s.purpose]}.</h2>
-          <dl className="reveal grid gap-x-[var(--s-in)] gap-y-10 sm:grid-cols-3">
+          <h2 id="sfaq" className="t2">שאלות על {SHORT[s.purpose]}.</h2>
+          <dl className="grid gap-x-[var(--s-in)] gap-y-10 sm:grid-cols-3">
             {s.faq.map(([q, a]) => (
               <div key={q} className="border-t pt-5 hair">
                 <dt className="t3 !text-[1.3rem]">{q}</dt>
@@ -153,7 +153,7 @@ export default async function Page({ params }: Props) {
           ))}
         </ul>
       </section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
     </Shell>
   );
 }

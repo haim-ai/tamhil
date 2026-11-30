@@ -10,6 +10,9 @@ const jsonLd = {
   description: "ייעוץ משכנתאות: בניית תמהיל מסלולים ומכרז בין בנקים.",
   url: "https://haim-ai.github.io/tamhil/",
   areaServed: "IL",
+  telephone: "+972-50-000-0000",
+  priceRange: "החל מ-3,500 ₪",
+  openingHours: ["Su-Th 09:00-19:00", "Fr 09:00-13:00"],
   address: { "@type": "PostalAddress", streetAddress: "דרך מנחם בגין 132", addressLocality: "תל אביב", addressCountry: "IL" },
 };
 
@@ -26,7 +29,7 @@ export default function Home() {
       <Voices />
       <Faq />
       <Final />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </Shell>
   );
 }

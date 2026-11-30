@@ -10,6 +10,7 @@ export type Lead = {
   status: LeadStatus;
   demo?: boolean;
   source?: "questionnaire" | "contact";
+  origin?: string; // utm_source / medium / campaign or referrer, from lib/track.ts (never sent anywhere by itself)
   purpose: Purpose;
   price: number;
   equity: number;
@@ -91,4 +92,12 @@ export function toCSV(list: Lead[]) {
   };
   const rows = list.map((l) => cols.map(([k]) => cell(l[k])).join(","));
   return "\uFEFF" + [cols.map(([, h]) => cell(h)).join(","), ...rows].join("\r\n");
+}
+
+/** A short, human line of where the visitor came from, for the panel. */
+export function originLine(a: { utm_source?: string; utm_medium?: string; utm_campaign?: string; referrer?: string; landing?: string }) {
+  const utm = [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(" / ");
+  if (utm) return utm;
+  if (a.referrer) { try { return new URL(a.referrer).hostname; } catch { return a.referrer; } }
+  return "ישיר";
 }

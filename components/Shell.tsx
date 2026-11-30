@@ -2,7 +2,9 @@ import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
 import Reveal from "./Reveal";
-import { MobileBar } from "./Sections";
+import MobileCtaBar from "./MobileCtaBar";
+import Analytics from "./Analytics";
+import { PHONE } from "@/lib/content";
 
 /** Every public page: skip link, header, footer, the phone CTA bar, and the reveal observer. */
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -12,9 +14,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         דלגו לתוכן
       </a>
       <Header />
-      <main id="main" className="pb-20 md:pb-0">{children}</main>
+      <main id="main" className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</main>
       <Footer />
-      <MobileBar />
+      <MobileCtaBar phone={PHONE} whatsapp={PHONE} waText="היי מיכל, הגעתי מהאתר ואשמח לבדוק משכנתא" primary={{ href: "/questionnaire/", label: "לשאלון ההתאמה · 3 דקות" }} />
+      <Analytics />
       <Reveal />
     </>
   );
@@ -47,7 +50,7 @@ export function PageHead({ crumbs, title, lead, label, children }: { crumbs: [st
 export function CtaBand({ title, text, href = "/questionnaire/", cta = "לשאלון ההתאמה · 3 דקות" }: { title: string; text?: string; href?: string; cta?: string }) {
   return (
     <section className="wrap pb-[var(--s-out)]" aria-label="הנעה לפעולה">
-      <div className="reveal flex flex-col items-start justify-between gap-6 rounded-[28px] bg-accent p-[clamp(1.5rem,4vw,3.5rem)] text-[var(--paper)] md:flex-row md:items-end">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[28px] bg-accent p-[clamp(1.5rem,4vw,3.5rem)] text-[var(--paper)] md:flex-row md:items-end">
         <div>
           <h2 className="t2 max-w-[16ch]">{title}</h2>
           {text && <p className="mt-4 max-w-[44ch] opacity-80">{text}</p>}

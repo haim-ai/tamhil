@@ -46,14 +46,14 @@ export default function Capacity() {
   return (
     <section className="section" aria-labelledby="cap-title">
       <div className="wrap">
-        <div className="reveal max-w-3xl">
+        <div className="max-w-3xl">
           <p className="meta">02 · כמה אפשר לקחת</p>
           <h2 id="cap-title" className="t2 mt-4">כמה דירה ההכנסה וההון העצמי שלכם מחזיקים.</h2>
           <p className="mt-5 text-[var(--ink-60)]">שני דברים מגבילים משכנתא: ההחזר החודשי מול ההכנסה, ואחוז המימון מול ההון העצמי. המחשבון בודק את שניהם, ומראה מי מהם עוצר אתכם.</p>
         </div>
 
         <div className="mt-[var(--s-group)] grid gap-[var(--s-group)] lg:grid-cols-[1fr_1.2fr]">
-          <div className="reveal flex flex-col gap-6">
+          <div className="flex flex-col gap-6">
             <fieldset>
               <legend className="mb-2 font-medium">המצב שלכם</legend>
               <div role="radiogroup" aria-label="מטרה" className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export default function Capacity() {
             </div>
           </div>
 
-          <div className="reveal flex flex-col gap-6 rounded-[28px] bg-paper p-[clamp(1.25rem,3vw,2.5rem)]">
+          <div className="flex flex-col gap-6 rounded-[28px] bg-paper p-[clamp(1.25rem,3vw,2.5rem)]">
             <div>
               <p className="meta">דירה במחיר של עד</p>
               <p className="num mt-2 font-bold leading-none tracking-[-0.04em] text-[length:clamp(2.6rem,1rem+5vw,5.5rem)]" aria-live="polite">{ils(price)}</p>

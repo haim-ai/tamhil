@@ -11,6 +11,7 @@ type Props = {
   style?: React.CSSProperties;
 };
 
+// doctor-ok: next.raw-img - static export on GitHub Pages: images are pre-sized WebP with our own srcset, next/image would be unoptimized anyway
 /** A photo from public/media: full size + a small one for phones. */
 export default function Photo({ name, alt, w, h, className = "", sizes = "100vw", priority = false, style }: Props) {
   return (

@@ -25,7 +25,7 @@ export default function Page() {
       <section className="section" aria-label="דרכי יצירת קשר">
         <div className="wrap grid gap-[var(--s-group)] lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col gap-[var(--s-group)]">
-            <ul className="reveal flex flex-col divide-y divide-[var(--ink-12)] border-y hair">
+            <ul className="flex flex-col divide-y divide-[var(--ink-12)] border-y hair">
               {WAYS.map((w) => (
                 <li key={w.k}>
                   <a href={w.href} target={w.href.startsWith("http") ? "_blank" : undefined} rel={w.href.startsWith("http") ? "noopener noreferrer" : undefined} className="group flex items-center justify-between gap-4 py-5">
@@ -38,7 +38,7 @@ export default function Page() {
                 </li>
               ))}
             </ul>
-            <div className="reveal grid gap-[var(--s-in)] sm:grid-cols-2">
+            <div className="grid gap-[var(--s-in)] sm:grid-cols-2">
               <div>
                 <p className="meta">המשרד</p>
                 <p className="mt-2">{ADDRESS}</p>
@@ -50,9 +50,9 @@ export default function Page() {
                 <p className="mt-1 text-[length:var(--t5)] text-[var(--ink-60)]">פגישות במשרד בתיאום מראש.</p>
               </div>
             </div>
-            <Photo name="office" alt="המשרד של מיכל: שולחן עץ, כיסאות כחולים, צמח גדול וחלון לרחוב עם עצים" w={2752} h={1536} sizes="(min-width: 1024px) 45vw, 100vw" className="reveal aspect-[16/9] w-full rounded-[28px] object-cover" />
+            <Photo name="office" alt="המשרד של מיכל: שולחן עץ, כיסאות כחולים, צמח גדול וחלון לרחוב עם עצים" w={2752} h={1536} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[16/9] w-full rounded-[28px] object-cover" />
           </div>
-          <div className="reveal flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
             <div className="flex flex-col items-start gap-4 rounded-[28px] bg-ink p-[clamp(1.25rem,3vw,2.5rem)] text-[var(--on-ink)]">
               <p className="meta !text-[var(--on-ink-60)]">מומלץ</p>
               <h2 className="t2 max-w-[14ch]">השאלון, 3 דקות.</h2>

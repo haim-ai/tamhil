@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { addLead } from "@/lib/leads";
+import { useRouter } from "next/navigation";
+import { addLead, originLine } from "@/lib/leads";
+import { getAttribution, track } from "@/lib/track";
 import { PURPOSES, type Purpose } from "@/lib/mortgage";
 import { phoneOk } from "./Questionnaire";
 
@@ -15,6 +17,7 @@ export default function ContactForm() {
   const [trap, setTrap] = useState("");
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
+  const router = useRouter();
 
   const errs = { name: name.trim().length < 2, phone: !phoneOk(phone), consent: !consent };
   const ok = !Object.values(errs).some(Boolean);
@@ -23,11 +26,14 @@ export default function ContactForm() {
     e.preventDefault();
     if (!ok) { setTried(true); return; }
     if (trap) return;
-    addLead({
-      source: "contact", purpose: topic, price: 0, equity: 0, stage: "", borrowers: 1, income: 0, obligations: 0, employment: "",
+    const lead = addLead({
+      source: "contact",
+      origin: originLine(getAttribution()), purpose: topic, price: 0, equity: 0, stage: "", borrowers: 1, income: 0, obligations: 0, employment: "",
       name: name.trim().slice(0, 80), phone: phone.trim().slice(0, 20), email: "", callTime: "", notes: message.trim().slice(0, 1000),
     });
+    track("lead_submit", { form: "contact", topic }, lead.id);
     setSent(true);
+    router.push(`/thanks/?src=form&ref=${lead.id.replace(/[^a-f0-9]/g, "").slice(0, 8)}`);
   };
 
   if (sent) {

@@ -5,7 +5,8 @@ import Logo from "./Logo";
 import Photo from "./Photo";
 import { PURPOSES, monthly, purposeOf, type Purpose } from "@/lib/mortgage";
 import { ils, num, parseMoney, pct } from "@/lib/format";
-import { addLead, type Lead } from "@/lib/leads";
+import { addLead, originLine, type Lead } from "@/lib/leads";
+import { getAttribution, track, trackStep } from "@/lib/track";
 
 const STEPS = ["הנכס", "ההכנסה", "הפרטים"];
 const STAGES = ["עוד מחפשים", "חתמנו זיכרון דברים", "חתמנו חוזה", "יש לנו משכנתא"];
@@ -126,6 +127,7 @@ export default function Questionnaire() {
   }, []);
 
   useEffect(() => {
+    if (!done) trackStep("questionnaire", step + 1); // funnel: where people stop
     if (first.current) { first.current = false; return; }
     title.current?.focus();
   }, [step, done]);
@@ -157,11 +159,13 @@ export default function Questionnaire() {
     if (f.company) return; // a bot filled the hidden field
     const lead = addLead({
       source: "questionnaire",
+      origin: originLine(getAttribution()),
       purpose: f.purpose as Purpose, price: f.price, equity: f.equity, stage: f.stage, borrowers: f.borrowers,
       income: f.income, obligations: f.obligations, employment: f.employment,
       name: f.name.trim().slice(0, 80), phone: f.phone.trim().slice(0, 20), email: f.email.trim().slice(0, 120),
       callTime: f.callTime, notes: f.notes.trim().slice(0, 1000),
     });
+    track("lead_submit", { form: "questionnaire", purpose: lead.purpose }, lead.id); // no personal data in events
     setDone(lead);
   };
 
@@ -367,7 +371,7 @@ export default function Questionnaire() {
                   <span className="num">{f.price ? pct(ltv) : "—"}{p ? ` מתוך ${pct(p.ltv)} מותר` : ""}</span>
                 </p>
                 <div className="relative mt-2 h-2.5 rounded-full bg-[var(--on-ink-15)]">
-                  <span className="absolute inset-y-0 start-0 rounded-full transition-all duration-700" style={{ width: `${Math.min(100, ltv * 100)}%`, background: overLtv ? "var(--error-soft)" : "var(--accent)" }} />
+                  <span className="absolute inset-y-0 start-0 rounded-full transition-[width,background-color] duration-700" style={{ width: `${Math.min(100, ltv * 100)}%`, background: overLtv ? "var(--error-soft)" : "var(--accent)" }} />
                   {p && <span className="absolute -inset-y-1 w-0.5 rounded bg-[var(--on-ink)]" style={{ insetInlineStart: `${p.ltv * 100}%` }} aria-hidden />}
                 </div>
                 {overLtv > 0 && <p className="t5 mt-2 text-[var(--error-soft)]">לפי בנק ישראל חסרים בערך {ils(overLtv)} הון עצמי. יש דרכים לגשר.</p>}
